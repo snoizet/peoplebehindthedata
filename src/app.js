@@ -152,7 +152,7 @@ function topbar() {
     <div class="actions">
       ${inA ? `<span class="saved">${ui.savedAt ? 'saved locally' : ''}</span>
       <button class="btn sm hide-sm" data-action="export-json" title="Download your answers as a JSON file">Export</button>
-      <button class="btn sm primary" data-action="report">Report${CONFIG.premiumGate ? ' <span class="badge-premium">PRO</span>' : ''}</button>` : `<button class="btn sm hide-sm" data-action="import" title="Open a .dpra.json file">Import</button>`}
+      <button class="btn sm primary" data-action="report">Report${CONFIG.premiumGate ? ' <span class="badge-premium">PRO</span>' : ''}</button>` : `<button class="btn sm hide-sm" data-action="import" title="Open an assessment you exported earlier (.dpra.json file)">Open a saved assessment</button>`}
       <button class="btn sm ghost" data-action="theme" title="Switch light / dark" aria-label="Switch light or dark theme">◐</button>
     </div>
   </header>`;
