@@ -78,6 +78,19 @@ def main():
             with open(f, "w", encoding="utf-8") as fh:
                 fh.write(t)
 
+    # Search engine ownership verification (Google Search Console, Bing Webmaster Tools): set the
+    # GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION environment variables to the "content" value
+    # of the HTML tag each service gives you. Added to the home page only.
+    verif = [("google-site-verification", os.environ.get("GOOGLE_SITE_VERIFICATION")),
+             ("msvalidate.01", os.environ.get("BING_SITE_VERIFICATION"))]
+    tags = "".join(f'  <meta name="{n}" content="{v.strip()}">\n' for n, v in verif if v and re.match(r"^[A-Za-z0-9_\-]+$", v.strip()))
+    if tags:
+        home = os.path.join(DIST, "index.html")
+        with open(home, encoding="utf-8") as fh:
+            t = fh.read()
+        with open(home, "w", encoding="utf-8") as fh:
+            fh.write(t.replace("</head>", tags + "</head>", 1))
+
     # Config values
     cfg = os.path.join(DIST, "src", "config.js")
     with open(cfg, encoding="utf-8") as fh:

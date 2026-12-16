@@ -28,6 +28,9 @@ Connect this repository in Cloudflare (Workers & Pages → Create → Pages → 
 | Build output directory | `dist` |
 | Environment variables | `SITE_URL` = `https://peoplebehindthedata.pages.dev`, `CONTACT_EMAIL` = the public contact address |
 
+Optional: `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` (the `content` value of the HTML tag
+given by Google Search Console / Bing Webmaster Tools) add the ownership tags to the home page.
+
 The build fails on purpose if no contact address is set. It writes `dist/_headers` (CSP and other
 security headers). Every push to `main` redeploys the site.
 

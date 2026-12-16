@@ -56,7 +56,7 @@ function withToc(body) {
 
 // Colour theme and icon of a page's masthead, from its path.
 const REGION_COLOR = { EU: 'indigo', UK: 'indigo', CH: 'indigo', TR: 'indigo', US: 'green', CA: 'green', MX: 'green', BR: 'green', AE: 'amber', SA: 'amber', ZA: 'amber', NG: 'amber' };
-const GUIDE_STYLE = { dpia: ['green', 'document'], 'dpo-requirements': ['indigo', 'account'], 'data-breach-notification': ['coral', 'breach'], 'cross-border-data-transfers': ['amber', 'laws'] };
+const GUIDE_STYLE = { 'privacy-risk-assessment': ['coral', 'measure'], dpia: ['green', 'document'], 'dpo-requirements': ['indigo', 'account'], 'data-breach-notification': ['coral', 'breach'], 'cross-border-data-transfers': ['amber', 'laws'] };
 function theme(path) {
   if (path === '/laws/') return { c: 'indigo', art: GLOBE, kind: 'Law library' };
   if (path === '/guides/') return { c: 'amber', art: ICON.guides, kind: 'Guides' };
@@ -75,6 +75,12 @@ function page({ path, title, description, crumbs, body: bodyIn }) {
   const th = theme(path);
   const { body, toc } = withToc(rawBody);
   const crumbHtml = crumbs.map(([label, href]) => (href ? `<a href="${href}">${esc(label)}</a>` : esc(label))).join(' / ');
+  // Structured data (schema.org): breadcrumb trail, and an Article for guides and law summaries.
+  const ld = [{ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([label, href], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: `__SITE_URL__${href || path}` })) }];
+  if (th.kind !== 'Guides' && th.kind !== 'Law library') {
+    ld.push({ '@type': 'Article', headline: m ? m[1].replace(/<[^>]+>/g, '') : title, description: clip(description), url: `__SITE_URL__${path}`, dateModified: VERIFIED_ON, inLanguage: 'en', isAccessibleForFree: true, publisher: { '@type': 'Organization', name: APP, url: '__SITE_URL__/' }, image: '__SITE_URL__/assets/og-image.png' });
+  }
+  const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -95,6 +101,7 @@ function page({ path, title, description, crumbs, body: bodyIn }) {
   <meta property="og:image:alt" content="The People Behind the Data: Document. Measure. Fix. Free privacy risk assessment.">
   <meta property="og:site_name" content="The People Behind the Data">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">${ldJson}</script>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts.css">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -220,6 +227,79 @@ add('/laws/', page({
 
 const G = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
 const guide = (slug, description, body) => add(guideUrl(slug), page({ path: guideUrl(slug), title: `${G[slug].title} (${YEAR}) | ${APP}`, description, crumbs: [['Home', '/'], ['Guides', '/guides/'], [G[slug].short]], body }));
+
+guide('privacy-risk-assessment', 'How to carry out a data privacy risk assessment for an IT system in six steps: describe the processing, find the applicable laws, list the gaps, rate each risk by impact and likelihood, plan the fixes. With a worked example and a free tool.', `
+  <h1>${esc(G['privacy-risk-assessment'].title)}</h1>
+  <p class="standfirst">A data privacy risk assessment answers three questions about an IT system: which data protection rules apply to it, where it falls short, and what to fix first. Here is a method you can follow for any application, from a small web form to a group-wide platform.</p>
+  ${cta('Do your risk assessment for free', 'Describe your system once. The tool finds the applicable laws among 26, lists every gap with its legal reference, rates the risks and produces a printable report with the action plan.')}
+  <h2>What is a data privacy risk assessment?</h2>
+  <p>It is a documented review of how an IT system processes personal data, compared with the obligations of the laws that apply to it. Its output is a list of compliance gaps, each with a risk level and a remediation action. It serves as evidence of accountability: the GDPR (Art. 5(2) and 24), the PIPL (Art. 9 and 51) and most modern laws require organisations to be able to show that they assessed and managed their risks.</p>
+  <h3>Risk assessment or DPIA?</h3>
+  <p>A <a href="${guideUrl('dpia')}">DPIA</a> is a specific, mandatory exercise for high-risk processing, with a content fixed by law (GDPR Art. 35). A privacy risk assessment is broader and can be done for every system, high-risk or not. In practice the same method covers both: if the assessment shows that the processing meets the high-risk criteria, the report becomes the basis of the DPIA.</p>
+  <h2>When should you do one?</h2>
+  <ul>
+    <li>Before a new system or a major change goes live (new data, new country, new provider, new purpose).</li>
+    <li>When the processing is likely to be high risk: sensitive data, children, large scale, profiling, monitoring, new technologies.</li>
+    <li>When data starts flowing to another country, or a new law starts applying to you.</li>
+    <li>Periodically for existing systems, for example every one to two years, and after a data breach.</li>
+  </ul>
+  <h2>Step 1: describe the system</h2>
+  <p>You cannot assess what you have not described. Write down, in plain language:</p>
+  <ul>
+    <li>what the system does and for whom, and its stage (project, live, being changed);</li>
+    <li>the categories of personal data and of people concerned, and roughly how many;</li>
+    <li>the purposes and, for each, the legal basis;</li>
+    <li>where the data is collected, hosted, backed up and accessed from, including support teams and providers abroad;</li>
+    <li>who receives the data: processors, other group entities, partners, authorities.</li>
+  </ul>
+  <p>Most gaps are found here, in the answers people hesitate on: "where exactly is the backup?", "who at the vendor can see the data?".</p>
+  <h2>Step 2: identify the applicable laws</h2>
+  <p>Data protection laws attach to where the people are, where the organisation is established and, for several laws, where the data is processed. A system run from Hong Kong with users in the EU and a support team in India may fall under the PDPO, the GDPR and India's DPDP Act at once. List every law that applies, with the reason. The <a href="/laws/">law library</a> gives the scope of ${JURISDICTIONS.length} laws.</p>
+  <h2>Step 3: check the system against each obligation</h2>
+  <p>Go through the obligations that matter for an IT system and record, for each, whether the system meets it:</p>
+  ${table(['Theme', 'What to check'], [
+    ['Lawfulness', 'A valid legal basis for each purpose; a specific condition for sensitive data; consent that can be proven and withdrawn where consent is the basis'],
+    ['Transparency', 'People are informed before collection, in a notice that matches what the system really does'],
+    ['Minimisation and retention', 'Only the data needed is collected; retention periods are defined and actually applied (deletion or anonymisation)'],
+    ['Rights', 'Access, correction, deletion and objection requests can be handled within the legal deadlines'],
+    ['Security', 'Access limited to those who need it, encryption, logging, tested backups, security of processors'],
+    ['Processors', 'A contract with each provider, with the clauses required by law'],
+    ['Cross-border transfers', 'Each flow abroad covered by an adequacy decision or a valid mechanism (contractual clauses, certification, assessment)'],
+    ['Breach readiness', 'A procedure able to meet the shortest notification deadline that applies'],
+    ['Governance', 'Record of processing updated; DPO, representative or registration where required; impact assessment where required'],
+  ])}
+  <p>Each "no" or "partly" is a gap. Write it as a fact ("backups are kept 5 years, retention policy says 1 year"), not as an opinion.</p>
+  <h2>Step 4: rate each risk</h2>
+  <p>Rate every gap on two scales, then multiply them. A four-level scale is enough and avoids false precision:</p>
+  ${table(['Level', 'Impact', 'Likelihood'], [
+    ['1', 'Minor: warning or isolated complaints', 'Small: only in exceptional circumstances'],
+    ['2', 'Significant: regulator inquiry or order, notable complaints', 'Limited: would require circumstances not present today'],
+    ['3', 'Critical: sanction, multiple claims, media coverage', 'Medium: plausible within one or two years'],
+    ['4', 'Major: heavy fines or processing ban, lasting damage', 'High: expected soon if nothing changes'],
+  ])}
+  <p>Impact × likelihood gives a score from 1 to 16: 1–2 low, 3–4 medium, 6–9 high, 12–16 critical. Always think of the impact on the <b>people</b> whose data it is (fraud, discrimination, distress, loss of control), not only on the organisation: regulators do.</p>
+  <h2>Step 5: plan the fixes</h2>
+  <p>Turn each gap into a concrete action, highest risk first. Group actions that close several gaps (one data processing agreement may cover three transfers). Decide who does what and by when, and what risk you accept if an action is postponed. High risks should be closed before go-live; if a high risk remains after the measures, some laws require you to consult the regulator before starting (GDPR Art. 36).</p>
+  <h2>Step 6: sign off and keep it alive</h2>
+  <p>Have the conclusion validated by the business owner and the DPO or privacy lead, keep the report with your record of processing, and review it when the system changes. An assessment that is never updated stops being evidence and starts being a liability.</p>
+  <h2>A short worked example</h2>
+  <p>An online tutoring platform based in the EU matches tutors with pupils aged 10 to 17, stores lesson recordings, and uses a video provider in the United States and a support team in another country.</p>
+  ${table(['Gap found', 'Impact', 'Likelihood', 'Risk', 'Action'], [
+    ["Children's data processed without age checks or parental consent", '3', '3', '9 High', 'Add age assurance and verifiable parental consent below the national age'],
+    ['Lesson recordings kept indefinitely', '3', '3', '9 High', 'Set a retention period and automate deletion'],
+    ['Transfer to the video provider without a valid mechanism', '3', '3', '9 High', 'Sign standard contractual clauses and document a transfer assessment'],
+    ['No procedure for access and deletion requests', '2', '2', '4 Medium', 'Define the process and test it on each data store'],
+  ])}
+  <p>Because the platform processes children's data on a large scale, the assessment also shows that a DPIA is mandatory.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>Is a privacy risk assessment mandatory?</h3>
+  <p>The exercise as such is not always named in the law, but the obligations behind it are: accountability, security appropriate to the risk, impact assessments for high-risk processing. Without an assessment, you cannot show that you met them.</p>
+  <h3>Who should do it?</h3>
+  <p>The business owner and the IT team describe the system, the security team assesses the measures, and the DPO or privacy lead checks the legal analysis and the conclusion. Small organisations without a DPO can do it themselves with a structured method.</p>
+  <h3>How long does it take?</h3>
+  <p>For a typical application, describing the system is the longest part. The analysis is quick once the facts are known, which is why a guided questionnaire helps.</p>
+  ${cta('Start your privacy risk assessment', 'Free, no account. Your answers stay in your browser and the report is generated on your device.')}
+  ${guideLinks}`);
 
 guide('dpia', 'What a DPIA is, when the GDPR and 25 other laws require one, what it must contain, and a free generator that drafts it from a description of your system.', `
   <h1>${esc(G.dpia.title)}</h1>

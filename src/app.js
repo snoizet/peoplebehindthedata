@@ -335,7 +335,7 @@ function home() {
       ${door('button', 'data-action="new"', 'green', 'assess', 'Assessment', 'Assess a system', `Gaps, score and action plan across ${JURISDICTIONS.length} laws.`)}
       ${door('a', 'href="#/breach"', 'coral', 'breach', 'Incident', 'Breach assistant', 'Notify or not, who, by when: a reasoned answer.')}
       ${door('a', 'href="/laws/"', 'indigo', 'laws', 'Library', `${JURISDICTIONS.length} law summaries`, 'GDPR, PIPL, LGPD, CCPA, PDPA… with sources.')}
-      ${door('a', 'href="/guides/"', 'amber', 'guides', 'Guides', 'Practical guides', 'DPIA, DPO, breach deadlines, transfers.')}
+      ${door('a', 'href="/guides/"', 'amber', 'guides', 'Guides', 'Practical guides', 'Risk assessment, DPIA, DPO, breach deadlines, transfers.')}
     </nav>
     ${chapter('File 02', 'What it does for you')}
     <div class="features">

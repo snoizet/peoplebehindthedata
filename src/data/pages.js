@@ -13,6 +13,7 @@ export const lawUrl = (id) => `/laws/${LAW_SLUGS[id]}/`;
 
 // Ordered by search demand (Google Trends, worldwide, 2021-2026).
 export const GUIDES = [
+  { slug: 'privacy-risk-assessment', title: 'How to do a data privacy risk assessment, step by step', short: 'Privacy risk assessment: how to' },
   { slug: 'dpia', title: 'DPIA: when it is required and how to write one', short: 'DPIA guide and free generator' },
   { slug: 'dpo-requirements', title: 'Do you need a DPO? Requirements in 26 jurisdictions', short: 'DPO requirements by country' },
   { slug: 'data-breach-notification', title: 'Data breach: do you have to notify? Deadlines in 26 jurisdictions', short: 'Breach notification: notify or not?' },
