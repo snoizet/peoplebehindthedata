@@ -89,6 +89,11 @@ function page({ path, title, description, crumbs, body: bodyIn }) {
   <meta property="og:description" content="${esc(clip(description))}">
   <meta property="og:url" content="__SITE_URL__${path}">
   <meta property="og:image" content="__SITE_URL__/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The People Behind the Data: Document. Measure. Fix. Free privacy risk assessment.">
+  <meta property="og:site_name" content="The People Behind the Data">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts.css">
