@@ -1,0 +1,14 @@
+# Private source documents (employer material) — never publish
+/data/
+# Build output
+dist/
+__pycache__/
+/laws/
+/guides/
+/pages.txt
+# Design mockups
+mockups/
+*.log
+# Self-hosting notes (server-specific, kept local only)
+deploy/
+tools/deploy.sh

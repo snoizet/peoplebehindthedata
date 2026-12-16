@@ -1,0 +1,15 @@
+Copyright (c) 2026 The People Behind the Data. All rights reserved.
+
+The source code, texts (law summaries, guides, questionnaire, findings and recommendations),
+graphics and other content of this repository are published for transparency only, so that
+anyone can check how the site works and that assessment data never leaves the browser.
+
+No licence is granted. You may read the content on GitHub and use the website at
+https://peoplebehindthedata.pages.dev, but you may not copy, modify, redistribute, host or
+reuse any part of it, in whole or in part, without prior written permission.
+
+Bug reports and suggestions are welcome through GitHub Issues. By contributing, you agree
+that your contribution may be used in this project without compensation.
+
+The fonts in assets/fonts/ (IBM Plex) are third-party works distributed under the SIL Open
+Font License 1.1, see assets/fonts/OFL.txt.
