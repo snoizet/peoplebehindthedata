@@ -83,7 +83,16 @@ def main():
     # of the HTML tag each service gives you. Added to the home page only.
     verif = [("google-site-verification", os.environ.get("GOOGLE_SITE_VERIFICATION")),
              ("msvalidate.01", os.environ.get("BING_SITE_VERIFICATION"))]
-    tags = "".join(f'  <meta name="{n}" content="{v.strip()}">\n' for n, v in verif if v and re.match(r"^[A-Za-z0-9_\-]+$", v.strip()))
+    # Accept either the bare code or the whole <meta ...> tag pasted as is.
+    def code(v):
+        if not v:
+            return None
+        m = re.search(r'content\s*=\s*["\']?([A-Za-z0-9_\-]+)', v)
+        v = (m.group(1) if m else v).strip()
+        return v if re.match(r"^[A-Za-z0-9_\-]+$", v) else None
+    tags = "".join(f'  <meta name="{n}" content="{code(v)}">\n' for n, v in verif if code(v))
+    if any(v and not code(v) for _, v in verif):
+        print("WARNING: a site verification variable was ignored (unrecognised format)")
     if tags:
         home = os.path.join(DIST, "index.html")
         with open(home, encoding="utf-8") as fh:
