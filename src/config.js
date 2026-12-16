@@ -1,9 +1,9 @@
-// Site-wide settings. Fill in the TODO values before going live.
+// Site-wide settings. The contact e-mail is injected at build time (CONTACT_EMAIL).
 export const CONFIG = {
   appName: 'The People Behind the Data',
   tagline: 'Data privacy risk assessments for IT systems, across 26 jurisdictions',
   siteUrl: 'https://peoplebehindthedata.pages.dev',
-  contactEmail: 'contact@TODO-domain.example', // TODO: a mailbox you read (or set CONTACT_EMAIL when building)
+  contactEmail: 'contact@TODO-domain.example', // replaced at build time by CONTACT_EMAIL
   legalUpdated: '2026-12-16',
   // Publisher. For now a private individual who stays anonymous (LCEN Art. 6-III-2; identity given to the host).
   // To publish as a French association later, set type: 'association' and fill in the fields below
